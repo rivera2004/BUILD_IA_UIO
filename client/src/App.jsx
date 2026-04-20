@@ -4,6 +4,8 @@ import Results from "./components/Results";
 
 export default function App() {
   const [posts, setPosts] = useState([]);
+  const [imagen, setImagen] = useState(null);
+  const [ciudad, setCiudad] = useState(null);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
 
@@ -11,6 +13,8 @@ export default function App() {
     setCargando(true);
     setError("");
     setPosts([]);
+    setImagen(null);
+    setCiudad(null);
 
     try {
       const res = await fetch("/api/generate", {
@@ -25,7 +29,9 @@ export default function App() {
         throw new Error(data.error || "Error del servidor");
       }
 
-      setPosts(data.posts);
+      setPosts(data.posts || []);
+      setImagen(data.imagen || null);
+      setCiudad(data.ciudad || null);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -77,7 +83,7 @@ export default function App() {
           </section>
         )}
 
-        <Results posts={posts} />
+        <Results posts={posts} imagen={imagen} ciudad={ciudad} />
       </main>
 
       <footer className="footer">

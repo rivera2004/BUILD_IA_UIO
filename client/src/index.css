@@ -409,6 +409,60 @@ body {
   cursor: pointer;
 }
 
+.results-head-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ciudad-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #fff4cf 0%, #ffe79a 100%);
+  border: 1px solid rgba(216, 156, 20, 0.35);
+  color: #6a4a04;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-image {
+  margin: 0 0 var(--space-5);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow-2);
+  animation: rise 0.35s ease both;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.hero-image-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), #f8faff);
+  color: var(--ink-700);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+
 .cards {
   display: grid;
   gap: var(--space-4);
