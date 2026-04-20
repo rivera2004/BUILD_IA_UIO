@@ -34,8 +34,8 @@ app.post("/api/generate", async (req, res) => {
   }
 
   try {
-    const posts = await generarPosts(negocio, redSocial);
-    res.json({ posts });
+    const resultado = await generarPosts(negocio, redSocial);
+    res.json(resultado);
   } catch (error) {
     console.error("Error al generar posts:", error.message);
     res.status(500).json({
@@ -57,4 +57,10 @@ if (fs.existsSync(clientDist)) {
 // --- Iniciar servidor ---
 app.listen(PORT, () => {
   console.log(`✅ Servidor LocalAI corriendo en http://localhost:${PORT}`);
+  console.log(
+    `   LLM local:     ${process.env.LMSTUDIO_BASE_URL || "http://127.0.0.1:1234/v1"} (modelo: ${process.env.LMSTUDIO_MODEL || "deepseek-r1-distill-qwen-7b"})`
+  );
+  console.log(
+    `   Gemini image:  ${process.env.GEMINI_API_KEY ? "key presente" : "sin key"} | fallback: Pollinations (siempre disponible)`
+  );
 });

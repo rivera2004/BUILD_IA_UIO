@@ -13,7 +13,9 @@ App web que genera posts listos para **Instagram**, **WhatsApp** y **Facebook** 
 
 - **Frontend**: React + Vite
 - **Backend**: Node.js + Express
-- **IA**: Modelo local en LM Studio (por defecto `deepseek-r1-distill-qwen-7b`)
+- **IA (texto)**: Modelo local en LM Studio (por defecto `deepseek-r1-distill-qwen-7b`)
+- **IA (imagen)**: Gemini 2.5 Flash Image (`gemini-2.5-flash-image`)
+- **Voz local**: detección automática de ciudad (Quito, Guayaquil, Cuenca, Ambato, Loja, Manabí) con modismos locales
 - **Deploy**: Railway
 
 ## Ejecutar localmente
@@ -37,11 +39,16 @@ npm run dev:client   # Terminal 2 (desde /client)
 
 - `LMSTUDIO_BASE_URL`: URL base del servidor OpenAI-compatible de LM Studio.
 - `LMSTUDIO_MODEL`: nombre exacto del modelo cargado en LM Studio.
+- `GEMINI_API_KEY`: API key de Google AI Studio para generación de imagen (opcional — si no está, la app genera solo texto).
+- `GEMINI_IMAGE_MODEL`: modelo de imagen Gemini (por defecto `gemini-2.5-flash-image`).
 
 Valores por defecto usados por el backend:
 
 - `LMSTUDIO_BASE_URL=http://127.0.0.1:1234/v1`
 - `LMSTUDIO_MODEL=deepseek-r1-distill-qwen-7b`
+- `GEMINI_IMAGE_MODEL=gemini-2.5-flash-image-preview`
+
+Obtén tu `GEMINI_API_KEY` gratis en https://aistudio.google.com/apikey
 
 ## Deploy en Railway
 
